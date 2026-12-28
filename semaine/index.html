@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
 <title>Notre semaine</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#8fc9e8" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0c1a2b" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#fffdf5" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#1d2d26" media="(prefers-color-scheme:dark)">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Semaine">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,23 +29,19 @@ h2{font:400 26px/1.15 var(--disp);margin:0}
 </head>
 <body>
 <style>
-.hero{position:relative;height:clamp(270px,36vw,400px);overflow:hidden;background:linear-gradient(light-dark(#8fc9e8,#0c1a2b),light-dark(#d5ecf2,#1d3a4a) 50%,light-dark(#fbf0d6,#3f5f5c) 85%);color:light-dark(#24303a,#fff)}
-.hero svg{position:absolute;inset:0;width:100%;height:100%}
-.hero .w{position:relative;padding-top:16px}
-.hero h1{font:400 clamp(30px,6vw,50px)/1.05 var(--disp);margin:0}
-.hero p{margin:8px 0 0;font-weight:700;max-width:min(32ch,56vw)}
-.can circle{transition:r .8s}
-.fl{position:absolute;top:-12px;width:11px;height:10px;border-radius:80% 10% 80% 40%;background:light-dark(#f48fae,#ffc4d6);animation:fall linear infinite}
-@keyframes fall{to{transform:translate(-120px,430px) rotate(320deg)}}
+.hero{position:relative;background:var(--card);border-bottom:1px solid var(--line)}
+.hero .w{padding-block:18px}
+.hero h1{font:400 clamp(28px,5vw,40px)/1.1 var(--disp);margin:0}
+.hero p{margin:6px 0 0;font-weight:700;color:var(--mute);max-width:60ch}
 </style>
 <style>
-.hero .w{padding-top:max(16px,env(safe-area-inset-top))}main,.su{margin-bottom:env(safe-area-inset-bottom)}
+.hero .w{padding-top:max(18px,env(safe-area-inset-top));padding-right:210px}main,.su{margin-bottom:env(safe-area-inset-bottom)}
 #gate{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;display:grid;place-items:center;padding:24px 16px}
 #gate form{display:grid;grid-template-columns:1fr;gap:14px;width:min(380px,100%);margin:0}#gate h1{font:400 40px/1.1 var(--disp);margin:0}#gate p{margin:0;color:var(--mute)}#gate a{color:var(--redt);font-weight:700}
 #gate .lk{border:0;background:none;text-decoration:underline;min-height:44px;color:var(--mute)}
 #net{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg);text-align:center;font-weight:700;font-size:14px;padding:max(8px,env(safe-area-inset-top)) 16px 8px}
 .top{position:absolute;right:12px;top:max(12px,env(safe-area-inset-top));z-index:2;display:flex;gap:8px}.top .btn{border-width:1px;border-radius:8px;font-size:14px;padding:6px 14px}.top .btn:active{transform:none;margin:0}
-@media(max-width:700px){.hero h1{font-size:28px;max-width:60%}.top{flex-direction:column;align-items:flex-end}}
+@media(max-width:700px){.hero .w{padding-right:16px}.hero h1{min-height:44px;display:flex;align-items:center;padding-right:190px;font-size:24px}}.top .btn{min-height:44px}
 #insd ol{padding-left:22px}#insd li{margin:8px 0}
 </style>
 <div id="gate" hidden>
@@ -55,25 +51,7 @@ h2{font:400 26px/1.15 var(--disp);margin:0}
 <form id="join" hidden><h1>Code d’invitation</h1><p>Cette appli est réservée à Raphael et Aïcha. Entre le code reçu : il ne sert qu’une fois.</p><label>Code<input id="jC" autocapitalize="characters" autocomplete="off" spellcheck="false" required></label><p class="er" id="jE" role="alert"></p><button class="btn p" id="jB">Entrer</button><button class="lk" type="button" id="jO">Changer de compte</button></form></div>
 <div id="net" role="status" hidden></div>
 <header class="hero" id="hero"><div class="top"><button class="btn p" id="inst" hidden>Installer</button><button class="btn" id="acc">Compte</button></div>
-  <svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <circle class="moon" id="moon" cx="712" cy="62" r="26" fill="light-dark(transparent,#fff4d6)"/>
-    <path d="M250 300C400 262 500 172 560 112q10-8 22-2 12 7 24 0 12-6 22 3c62 62 160 150 312 190z" fill="light-dark(#8fa9c4,#35506a)"/>
-    <path d="M604 111q12-7 24 2c62 62 160 150 312 190H664c-6-74-30-140-60-192z" fill="light-dark(#7792b0,#2a4259)"/>
-    <path d="M560 112q10-8 22-2 12 7 24 0 12-6 22 3 24 24 52 52l-22 2-14 22-20-26-16 30-20-34-18 28-16-24-24 8q24-32 50-59z" fill="#fff"/>
-    <g fill="light-dark(#f7b6c8,#b9808f)"><circle cx="60" cy="282" r="34"/><circle cx="112" cy="274" r="40"/><circle cx="170" cy="284" r="32"/><circle cx="300" cy="290" r="26"/><circle cx="342" cy="284" r="32"/><circle cx="388" cy="292" r="24"/><circle cx="1010" cy="284" r="34"/><circle cx="1064" cy="276" r="40"/><circle cx="1122" cy="284" r="36"/><circle cx="1176" cy="280" r="38"/></g>
-    <path d="M0 300q160-44 340-6t360-8 500-6v120H0z" fill="light-dark(#8fbf6e,#355a4a)"/>
-    <path d="M0 336q200-30 420-10t780-14v88H0z" fill="light-dark(#a9d07f,#416b52)"/>
-    <g fill="light-dark(#bfe3ea,#4c7486)" stroke="light-dark(#6ea353,#2c4a3d)" stroke-width="4"><path d="M60 348q110-16 210-8l-14 22q-110-8-214 10z"/><path d="M34 378q120-18 214-10l-16 32H10z"/><path d="M286 341q90 4 150 2l10 22q-80 2-172-2z"/><path d="M266 372q90 6 186 2l14 26H248z"/></g>
-    <path d="M610 400q10-44 60-56t70-22l12 4q-10 26-52 40t-34 34z" fill="light-dark(#ecd9b0,#8a7a5c)"/>
-    <g><path d="M500 292h132v46H500z" fill="light-dark(#fff3dc,#d9b98a)"/><path d="M500 292h132v8H500zM500 292h7v46h-7zM562 292h7v46h-7zM625 292h7v46h-7z" fill="#6b4530"/><path d="M516 306h36v32h-36z" fill="light-dark(#d9b98a,#ffd27a)"/><path d="M533 306h3v32h-3z" fill="#6b4530"/><path d="M580 308h36v16h-36z" fill="light-dark(#f7e7c4,#ffd27a)"/><path d="M478 296l48-62q40-8 80 0l48 62q-88-14-176 0z" fill="light-dark(#a57a4c,#5d4540)"/><path d="M566 230q22 0 40 4l48 62q-36-6-72-8z" fill="light-dark(#8b6239,#4a3636)"/><path d="M520 228h92l5 10H515z" fill="#6b4530"/></g>
-    <g fill="#d8452f"><path d="M676 268q36 7 72 0l3 8q-39 7-78 0z"/><path d="M684 284h56v5h-56zM688 276h6l-2 52h-6zM730 276h6l2 52h-6z"/></g>
-    <path d="M846 400q18-66 6-120-6-40-44-70l8-8q34 20 48 48 6-46 34-74l10 7q-26 40-22 86 14-26 46-38l4 9q-40 24-42 68 0 50 20 92z" fill="light-dark(#6b4530,#3d2a33)"/>
-    <g class="can" id="can"></g>
-    <path d="M0 392q300-14 600-6t600-8v22H0z" fill="light-dark(#6fa653,#2a4a3a)"/>
-    <g fill="light-dark(#f7a8bf,#c98a9c)"><ellipse cx="820" cy="389" rx="70" ry="5"/><ellipse cx="940" cy="386" rx="50" ry="4"/><ellipse cx="700" cy="391" rx="26" ry="3"/></g>
-  </svg>
-  <div id="flakes" aria-hidden="true"></div>
-  <div class="w"><h1>桜の里 Notre semaine</h1><p id="next" role="status">Chargement…</p></div>
+  <div class="w"><h1>Notre semaine</h1><p id="next" role="status">Chargement…</p></div>
 </header>
 
 <style>
@@ -90,17 +68,15 @@ h2{font:400 26px/1.15 var(--disp);margin:0}
 #info b{color:var(--redt)}
 </style>
 <style>
-.hud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:-34px;position:relative;z-index:1}
+.hud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
 .pl{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;align-items:center}
 .rk{font:400 28px/1 var(--disp);width:46px;height:46px;border-radius:5px;display:grid;place-items:center;background:var(--red);color:#fff}.pl.a .rk{background:var(--ai)}.pl>div:last-child{grid-column:1/-1}
 .pl b{font:400 20px/1.15 var(--disp);display:block}.pl small{font-size:14px;color:var(--mute);font-weight:700;display:block;line-height:1.3}
 .xp{height:10px;border-radius:99px;background:var(--soft);border:0;overflow:hidden}.xp i{display:block;height:100%;border-radius:99px;background:linear-gradient(#ee7b5f,#c8412b);transition:width .7s}
 .pl.a .xp i{background:linear-gradient(#a4d58c,#4a7a4e)}
-.tree{grid-column:1/-1;background:var(--pink);border-radius:10px;padding:10px 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;font-weight:700}
-.tree i{font:400 24px/1 var(--disp)}.tree .xp{background:var(--card)}
+.tree{grid-column:1/-1;background:var(--pink);border-radius:10px;padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;font-weight:700}
+.tree .xp{background:var(--card)}
 @media(max-width:480px){.pl{padding:8px 10px 10px;gap:4px 8px}.pl b{font-size:17px}.pl small{font-size:13px}}
-.bp{position:fixed;width:12px;height:11px;border-radius:80% 10% 80% 40%;background:#f48fae;z-index:99;pointer-events:none;animation:bp .9s ease-out forwards}
-@keyframes bp{to{transform:translate(var(--x),var(--y)) rotate(400deg);opacity:0}}
 </style>
 <section class="w" aria-label="Niveaux"><div class="hud" id="hud"></div></section>
 <style>
@@ -485,20 +461,19 @@ $('add').onclick=()=>fresh();
 
 // --- jeu : tout se recalcule à partir de ce qui est coché
 const gain=(t,m)=>Math.max(5,Math.round(t==='sport'?m:m/2));
-const RK=[[1,'種','Graine'],[2,'芽','Pousse'],[4,'若','Jeune arbre'],[6,'蕾','Bourgeon'],[9,'花','Première fleur'],[13,'咲','Pleine floraison'],[18,'守','Gardien du cerisier']];
+const RK=[[1,'種','Graine'],[2,'芽','Pousse'],[4,'若','Jeune arbre'],[6,'蕾','Bourgeon'],[9,'花','Première fleur'],[13,'咲','Pleine floraison'],[18,'守','Gardien']];
 function hist(p){const H=[];for(const k in done){const m=k.match(/^(.+)_([RA])_(\d{4}-\d\d-\d\d)$/);if(!m||m[2]!==p||done[k].sess)continue;const v=evs.find(x=>x.id===m[1]);const t=done[k].t||v?.type||'sport';H.push({d:m[3],t,x:gain(t,done[k].m||(v?v.e-v.s:30))})}
   for(const x of sess)if(x.who===p)H.push({d:x.date,t:'sport',x:gain('sport',x.min)});
   for(const k in mdone){const m=k.match(/^(.+)_([RA])_(\d{4}-\d\d-\d\d)$/);if(m&&m[2]===p)H.push({d:m[3],t:'mini',x:10})}for(const x of mini)if(x.d&&x.by===p)H.push({d:x.d,t:'mini',x:15});return H}
 function stat(p){const H=hist(p),st=p==='R'?goals.reduce((a,g)=>a+(g.steps||[]).filter(x=>x.d).length,0):0,xp=H.reduce((a,x)=>a+x.x,0)+st*30,lv=Math.floor(Math.sqrt(xp/60))+1,lo=60*(lv-1)**2,hi=60*lv**2;return{H,st,xp,lv,lo,hi,rk:RK.filter(r=>r[0]<=lv).at(-1)}}
 const quests=(p,d)=>list(p,mon(d)).filter(x=>x.date===d&&QT[x.type]);
 function streak(p){const S=new Set(stat(p).H.map(x=>x.d));let n=0;for(let i=0;i<120;i++){const d=plus(today,-i);if(S.has(d))n++;else if(i&&quests(p,d).length)break;else if(i>60)break}return n}
-const BL=Array.from({length:64},(_,i)=>{const a=i*2.39996,q=Math.sqrt((i+.5)/64);return[876+Math.cos(a)*q*205,150+Math.sin(a)*q*86,20+(i*7)%17,['#f7a8bf','#fbc4d3','#ffe0e8','#f48fae'][i%4]]});
 function rGame(){
   const S={R:stat('R'),A:stat('A')};
   $('hud').innerHTML=['R','A'].map(p=>{const x=S[p];return `<div class="pl ${p==='A'?'a':''}"><i class="rk" aria-hidden="true">${x.rk[1]}</i><div><b>${N[p]}</b><small>Niveau ${x.lv}, ${x.rk[2]}</small></div><div><div class="xp"><i style="width:${(x.xp-x.lo)/(x.hi-x.lo)*100}%"></i></div><small>${x.xp} XP, encore ${x.hi-x.xp}</small></div></div>`}).join('')
     +(()=>{const m=mon(today);let pl=0,dn=0;for(const p of['R','A']){pl+=list(p,m).filter(x=>QT[x.type]).reduce((a,x)=>a+gain(x.type,x.e-x.s),0);dn+=S[p].H.filter(x=>mon(x.d)===m).reduce((a,x)=>a+x.x,0)}
-      const f=Math.min(1,dn/Math.max(60,pl*.8)),n=Math.round(26+f*38);$('can').innerHTML=BL.slice(0,n).map(b=>`<circle cx="${b[0].toFixed(0)}" cy="${b[1].toFixed(0)}" r="${b[2]}" fill="${b[3]}"/>`).join('');
-      return `<div class="tree"><i aria-hidden="true">桜</i><div><span>${f>=1?'満開 ! Votre cerisier est en pleine floraison':'Votre cerisier de la semaine'}</span><div class="xp"><i style="width:${f*100}%"></i></div></div><span>${Math.round(f*100)}%</span></div>`})();
+      const f=Math.min(1,dn/Math.max(60,pl*.8));
+      return `<div class="tree"><div><span>${f>=1?'Objectif de la semaine atteint':'Votre progression à deux cette semaine'}</span><div class="xp"><i style="width:${f*100}%"></i></div></div><span>${Math.round(f*100)}%</span></div>`})();
   const p=who==='A'?'A':'R',Q=quests(p,today),n=Q.filter(x=>done[dk(x,p)]).length,sk=streak(p);
   $('qn').textContent=(Q.length?`${n} sur ${Q.length}`:'')+(sk?`${Q.length?', ':''}${sk} jour${sk>1?'s':''} actif${sk>1?'s':''} d’affilée`:'');
   let h=Q.map(x=>{const k=dk(x,p),o=!!done[k];return `<button class="q ${x.type}" data-q="${esc(k)}" aria-pressed="${o}"><i aria-hidden="true">${o?'済':QT[x.type]}</i><span><b>${esc(x.title)}</b><small>${hm(x.s)} – ${hm(x.e)}</small></span><em>+${gain(x.type,x.e-x.s)} XP</em></button>`}).join('');
@@ -507,11 +482,10 @@ function rGame(){
   const H=S.R.H.concat(S.A.H),c=(T,z=H)=>z.filter(x=>x.t===T).length,days=new Set(S.R.H.map(x=>x.d)),ad=new Set(S.A.H.map(x=>x.d));
   $('bd').innerHTML=[['初','Premier pas','Une quête faite',H.length>0],['語','Apprenti','10 séances de japonais',c('jp')>=10],['達','Maître des mots','50 séances de japonais',c('jp')>=50],['体','Sportif','10 séances de sport',c('sport')>=10],['友','Ensemble','Actifs le même jour',[...days].some(d=>ad.has(d))],['七','Sept jours','7 jours actifs d’affilée',Math.max(streak('R'),streak('A'))>=7],['志','Cap franchi','5 étapes d’objectifs',S.R.st>=5],['桜','Gardien','Atteindre le niveau 10',Math.max(S.R.lv,S.A.lv)>=10]].map(([k,t,d,o])=>`<div class="${o?'on':''}"><i aria-hidden="true">${k}</i><b>${t}</b><span>${o?'Obtenu':d}</span></div>`).join('');
 }
-function burst(e){const x=e?.clientX||innerWidth/2,y=e?.clientY||innerHeight/2;for(let i=0;i<16;i++){const b=document.createElement('i'),a=i/16*6.283,q=60+i*13%70;b.className='bp';b.style.cssText=`left:${x}px;top:${y}px;--x:${Math.cos(a)*q}px;--y:${Math.sin(a)*q+30}px`;document.body.append(b);setTimeout(()=>b.remove(),950)}}
 async function mark(x,p,e){
   if(x.date>today)return say('Tu pourras cocher cette quête le jour venu.');const k=dk(x,p),o=!!done[k],b=stat(p).lv,g=gain(x.type,x.e-x.s);
   if(!await w1('done/'+k,o?null:{at:Date.now(),t:x.type,m:x.e-x.s}))return;
-  if(o)return say('Quête décochée.');burst(e);setTimeout(()=>{const s=stat(p);say(s.lv>b?`Niveau ${s.lv} ! ${N[p]} devient ${s.rk[2]} ${s.rk[1]}`:`+${g} XP, よくできました !`)},150)}
+  if(o)return say('Quête décochée.');setTimeout(()=>{const s=stat(p);say(s.lv>b?`Niveau ${s.lv} ! ${N[p]} devient ${s.rk[2]} ${s.rk[1]}`:`+${g} XP, よくできました !`)},150)}
 $('ql').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const p=who==='A'?'A':'R',x=quests(p,today).find(y=>dk(y,p)===b.dataset.q);if(x)mark(x,p,e)};
 
 // --- onglets
@@ -764,7 +738,6 @@ $('ifm').onsubmit=async e=>{e.preventDefault();if(!parsed||!db)return;const w=$(
     await db.doc('meta/'+w).set({at:Date.now(),skip:[...new Set([...(meta[w]?.skip||[]).filter(t=>!parsed.some(x=>x.title===t)),...sk])]});$('idl').close();say('Emploi du temps de la fac mis à jour.')}
   catch(x){$('iE').textContent='Import interrompu : vérifie la connexion, puis recommence.'}$('iOk').disabled=false};
 
-$('flakes').innerHTML=Array.from({length:20},(_,i)=>`<i class="fl" style="left:${(i*37+11)%104}%;animation-duration:${9+i*5%8}s;animation-delay:-${i*3%13}s"></i>`).join('');
 mq.addEventListener('change',render);
 setInterval(()=>{const d=ds(new Date());if(d!==today)today=d;if(!document.querySelector('dialog[open]'))render()},60000);
 const hot=window.claude?.hot,F=['fT','fY','fW','fS','fE','fD','fR','fN'];

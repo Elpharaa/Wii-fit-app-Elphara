@@ -1,5 +1,5 @@
 /* Semaine à deux : ouverture hors ligne. Le réseau d'abord pour la page, la copie sinon. Les données ne passent jamais par ici. */
-var CACHE='semaine-v1',BASE=['./','supabase.js','three.min.js','manifest.webmanifest','icon-192.png'];
+var CACHE='semaine-v2',BASE=['./','supabase.js','three.min.js','manifest.webmanifest','icon-192.png'];
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(BASE)}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x.indexOf('semaine-')===0&&x!==CACHE}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){
