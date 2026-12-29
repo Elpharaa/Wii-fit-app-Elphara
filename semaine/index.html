@@ -134,6 +134,7 @@ details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px 
 .bus{margin:0 0 26px}.bus>p{color:var(--mute);font-size:16px;margin:4px 0 14px}
 .bsg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border-radius:14px;padding:4px;margin:12px 0 4px}.bsg button{border:0;background:none;border-radius:11px;min-height:48px;padding:6px 8px;font-weight:700;color:var(--mute);line-height:1.25}.bsg [aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgb(60 50 40/.14)}
 .br{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:8px}.br b{font-size:20px;line-height:1.2}.br small{display:block;font-size:15px;color:var(--mute)}.br em{font-style:normal;font-weight:700;font-size:16px;text-align:right}.br .cr{grid-column:2/-1;font-weight:700;color:var(--redt);font-size:15px;margin-top:-6px}
+.br em i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:7px;animation:dir 2s ease-in-out infinite}@keyframes dir{50%{opacity:.55}}.br small span{display:block}.br .rt{color:var(--warn);font-weight:700}
 .br.me{border-color:var(--red);border-width:2px}.lg{border-radius:8px;font-weight:700;text-align:center;padding:5px 0;font-size:16px}.l34{background:var(--f1)}.lE4{background:var(--f2)}
 .bus details{margin-top:14px}.bal{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;padding-bottom:6px}.bal span{border-radius:10px;padding:7px 4px;text-align:center;font-weight:700;font-size:16px;line-height:1.25;border:1.5px solid transparent}.bal small{display:block;font-weight:500;font-size:14px}.bal .rs{background:none;border:1.5px dashed var(--mute)}.bal .pa{opacity:.62}
 .bus .nt{font-size:15px;margin:10px 0 0}.bus a{color:var(--redt);font-weight:700}@media(min-width:900px){.bus{max-width:760px}}
@@ -159,7 +160,7 @@ details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px 
 @media(min-width:900px){#lst{max-width:760px}}
 </style>
   <div class="low">
-  <section class="bus" aria-labelledby="busT"><h2 id="busT">Bus</h2><p id="busS"></p><div class="bsg" id="busG" role="group" aria-label="Sens"><button data-b="P">Vers Pont de Bois</button><button data-b="E">Vers Elsa Triolet</button></div><div id="busL"></div><details id="busD"><summary>Tous les bus du jour</summary><div class="bal" id="busA"></div><p class="nt" id="busN"></p></details></section>
+  <section class="bus" aria-labelledby="busT"><h2 id="busT">Bus</h2><p id="busS"></p><div class="bsg" id="busG" role="group" aria-label="Sens"><button data-b="P">Vers Pont de Bois</button><button data-b="E">Vers Elsa Triolet</button></div><div id="busL"></div><p class="nt" id="busD2" role="status"></p><details id="busD"><summary>Tous les bus du jour</summary><div class="bal" id="busA"></div><p class="nt" id="busN"></p></details></section>
     <details><summary>Menu de la cantine</summary><p id="ruT"></p><div id="ru"></div></details>
     <details><summary>Moments libres à deux</summary><p id="freeT"></p><div class="free" id="free"></div></details>
   </div>
@@ -443,24 +444,45 @@ const bjour=d=>d>BFIN||d<'2026-12-28'||d==='2027-05-01'?null:BFER.includes(d)||d
 const bus=(d,q)=>{const j=bjour(d);return j?BUS[j][q].filter(x=>x[3]!==2||dow(d)===2):[]};
 const BM=10,busAller=(d,s)=>bus(d,'P').filter(x=>x[3]!==1&&x[1]<=s-BM).pop(), busRetour=(d,e)=>bus(d,'E').find(x=>x[3]!==1&&x[0]>=e+BM);
 let bq=null,bk='';
+// temps réel : flux ouvert de la MEL, heures locales malgré le « Z » ; sans réponse, on garde les horaires prévus
+let BR=null,brT=0,brA=0,brB=false;
+const BRU='https://data.lillemetropole.fr/geoserver/ogc/features/v1/collections/dsp_ilevia:prochains_passages/items?'+new URLSearchParams({f:'application/geo+json',limit:'200',filter:"code_arret_physique IN ('HTR001','HTR002','PDB411','PDB021')",'filter-lang':'cql-text'});
+async function direct(){
+  if(brB||document.hidden||!navigator.onLine||bd!==ds(new Date())||tab!=='S'||Date.now()-brA<20000)return;brB=true;brA=Date.now();
+  const c=new AbortController(),h=setTimeout(()=>c.abort(),9000);
+  try{const q=await fetch(BRU,{signal:c.signal,cache:'no-store'});if(!q.ok)throw 0;const L=(await q.json()).features.map(f=>f.properties||{}),O=[];
+    for(const p of L){const l=String(p.code_ligne||'').trim().toUpperCase(),a=String(p.code_arret_physique||''),v=/PONT DE BOIS/i.test(p.sens_ligne||''),m=/^(\d{4}-\d\d-\d\d)T(\d\d):(\d\d)/.exec(p.heure_estimee_depart||'');
+      if(!m||m[1]!==bd||!['34','E4','E4F'].includes(l)||a.startsWith('HTR')!==v)continue;O.push({q:v?'P':'E',l:l==='34'?0:1,r:l==='E4F',t:m[2]*60+ +m[3]})}
+    BR=O;brT=Date.now()}catch(e){}
+  clearTimeout(h);brB=false;rBus(bd)}
+const brOk=()=>BR&&Date.now()-brT<150000;
+// associe chaque bus annoncé en direct au départ prévu le plus proche (4 min d'avance à 25 min de retard)
+function lier(B,q){const M=new Map(),X=[];
+  for(const o of BR.filter(o=>o.q===q).sort((a,b)=>a.t-b.t)){let m=null;for(const x of B)if(x[2]===o.l&&(x[3]===1)===o.r&&!M.has(x)&&o.t-x[0]>=-4&&o.t-x[0]<=25&&(!m||Math.abs(o.t-x[0])<Math.abs(o.t-m[0])))m=x;
+    if(m)M.set(m,o.t);else if(!X.some(x=>x[0]===o.t&&x[2]===o.l)&&!B.some(x=>x[2]===o.l&&M.get(x)===o.t))X.push([o.t,null,o.l,o.r?1:0])}
+  for(const x of X)M.set(x,x[0]);return{M,X}}
 function rBus(d){
   const n=new Date(),t=n.getHours()*60+n.getMinutes(),auj=d===today,w=who==='A'?'A':'R',C=list(w,mon(d)).filter(x=>x.date===d&&x.type==='cours'),c0=C[0],c1=C.reduce((m,x)=>!m||x.e>m.e?x:m,null),k=d+w;
   if(k!==bk){bk=k;bq=null}
-  const q=bq||(auj?(c0?(t<c0.s?'P':'E'):t<720?'P':'E'):'P'),B=bus(d,q),V=B.filter(x=>!auj||x[0]>=t+(x[3]===1?60:0));
+  const q=bq||(auj?(c0?(t<c0.s?'P':'E'):t<720?'P':'E'):'P'),B=bus(d,q),dir=auj&&brOk(),{M,X}=dir?lier(B,q):{M:new Map(),X:[]},hd=x=>M.has(x)?M.get(x):x[0],V=[...B,...X].filter(x=>!auj||hd(x)>=t+(x[3]===1&&!M.has(x)?60:0)).sort((a,b)=>hd(a)-hd(b));
   const cb=q==='P'?c0&&busAller(d,c0.s):c1&&busRetour(d,c1.e),me=cb&&V.includes(cb)?cb:null;
   let R;if(auj||!me)R=(auj?V:V.filter(x=>x[0]>=480)).slice(0,3);else{const i=V.indexOf(me);R=V.slice(Math.max(0,i-1),i+2)}
   if(me&&!R.includes(me))R.push(me);
   $('busS').textContent=(auj?'Aujourd’hui':pd(d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase()))+(q==='P'?', depuis Elsa Triolet':', depuis Pont de Bois');
   $('busG').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===q));
-  const at=x=>{const m=x[0]-t;return !auj?'':m<1?'maintenant':m<60?`dans ${m} min`:''};
-  $('busL').innerHTML=R.map(x=>`<div class="br ${x===me?'me':''}"><span class="lg l${BL[x[2]]}">${BL[x[2]]}</span><span><b>${hm(x[0])}</b><small>arrive à ${hm(x[1])}${x[3]===1?', à réserver':''}</small></span><em>${at(x)}</em>${x===me?`<span class="cr">${q==='P'?`Pour ton cours de ${hm(c0.s)}`:`Après ton cours, fini à ${hm(c1.e)}`}</span>`:''}</div>`).join('')
+  const at=x=>{const m=hd(x)-t;return !auj?'':m<1?'maintenant':m<60?`dans ${m} min`:''};
+  $('busL').innerHTML=R.map(x=>`<div class="br ${x===me?'me':''}"><span class="lg l${BL[x[2]]}">${BL[x[2]]}</span><span><b>${hm(hd(x))}</b><small>${x[1]===null?'':`arrive ${M.has(x)?'vers':'à'} ${hm(x[1]+hd(x)-x[0])}`}${x[3]===1?', à réserver':''}${hd(x)!==x[0]?`<span class="${hd(x)-x[0]>1?'rt':''}">prévu à ${hm(x[0])}</span>`:''}</small></span><em>${M.has(x)?'<i aria-hidden="true"></i>':''}${at(x)}</em>${x===me?`<span class="cr">${q==='P'?`Pour ton cours de ${hm(c0.s)}`:`Après ton cours, fini à ${hm(c1.e)}`}</span>`:''}</div>`).join('')
     ||`<p class="vd">${!B.length?(d>BFIN?'Les horaires d’été ne sont pas encore dans l’appli.':'Pas d’horaires pour ce jour-là.'):'Plus de bus aujourd’hui.'}</p>`;
+  $('busD2').textContent=!auj||!B.length||!V.length?'':dir?(M.size?'Le point signale un bus suivi en direct. Les autres heures sont celles prévues.':'Aucun bus suivi en direct pour l’instant : heures prévues.'):!brA||brB?'Recherche du direct…':'Heures prévues : le direct ne répond pas pour l’instant.';
+  if(auj&&Date.now()-brA>25000)direct();
   $('busD').hidden=!B.length;
   $('busA').innerHTML=B.map(x=>`<span class="${x[3]===1?'rs':'l'+BL[x[2]]} ${auj&&x[0]<t?'pa':''}">${hm(x[0])}<small>${BL[x[2]]}</small></span>`).join('');
-  $('busN').innerHTML=(B.some(x=>x[3]===1)?'En pointillé : E4 à réserver au moins 1h avant, sur <a href="https://reservation.ilevia.fr/search" target="_blank" rel="noopener">le site d’Ilévia</a> ou au <a href="tel:0320404040">03 20 40 40 40</a>. ':'')+'Horaires prévus, sans les retards : <a href="https://www.ilevia.fr/horaires" target="_blank" rel="noopener">voir les passages en direct</a>.';
+  $('busN').innerHTML=(B.some(x=>x[3]===1)?'En pointillé : E4 à réserver au moins 1h avant, sur <a href="https://reservation.ilevia.fr/search" target="_blank" rel="noopener">le site d’Ilévia</a> ou au <a href="tel:0320404040">03 20 40 40 40</a>. ':'')+'Cette liste donne les heures prévues, sans les retards.';
 }
 $('busG').onclick=e=>{const b=e.target.closest('[data-b]');if(b){bq=b.dataset.b;rBus(bd)}};
 let bd=today;
+setInterval(()=>{if(!document.hidden&&ready&&tab==='S'&&!$('dlg').open){rBus(bd);direct()}},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready){rBus(bd);direct()}});
 // --- journée en liste
 let vu=null,rep=false;try{vu=localStorage.getItem('edt-v')}catch(e){}
 const vue=()=>vu||(mq.matches?'H':'L');
