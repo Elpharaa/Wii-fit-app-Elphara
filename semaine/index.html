@@ -132,7 +132,7 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}#toast{bottom:calc
 details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{min-height:56px;display:flex;align-items:center;font-weight:700;font-size:17px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"";width:9px;height:9px;border:solid var(--mute);border-width:0 2.5px 2.5px 0;rotate:45deg;margin:-4px 6px 0 auto}details[open]>summary::after{rotate:-135deg;margin-top:4px}details>:last-child:not(summary){margin-bottom:20px}
 .low{padding-block:28px}
 .bus{margin:0 0 26px}.bus>p{color:var(--mute);font-size:16px;margin:4px 0 14px}
-.bsg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border-radius:14px;padding:4px;margin:12px 0 4px}.bsg button{border:0;background:none;border-radius:11px;min-height:48px;padding:6px 8px;font-weight:700;color:var(--mute);line-height:1.25}.bsg [aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgb(60 50 40/.14)}
+.bsg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border-radius:14px;padding:4px;margin:12px 0 4px}.bsg.b3{grid-template-columns:repeat(3,1fr);margin-bottom:12px}.bsg button{border:0;background:none;border-radius:11px;min-height:48px;padding:6px 8px;font-weight:700;color:var(--mute);line-height:1.25}.bsg [aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgb(60 50 40/.14)}
 .br{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:8px}.br b{font-size:20px;line-height:1.2}.br small{display:block;font-size:15px;color:var(--mute)}.br em{font-style:normal;font-weight:700;font-size:16px;text-align:right}.br .cr{grid-column:2/-1;font-weight:700;color:var(--redt);font-size:15px;margin-top:-6px}
 .br em i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:7px;animation:dir 2s ease-in-out infinite}@keyframes dir{50%{opacity:.55}}.br small span{display:block}.br .rt{color:var(--warn);font-weight:700}
 .br.me{border-color:var(--red);border-width:2px}.lg{border-radius:8px;font-weight:700;text-align:center;padding:5px 0;font-size:16px}.l34{background:var(--f1)}.lE4{background:var(--f2)}
@@ -161,7 +161,7 @@ details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px 
 </style>
   <div class="low">
   <section class="bus" aria-labelledby="busT"><h2 id="busT">Bus</h2><p id="busS"></p><div class="bsg" id="busG" role="group" aria-label="Sens"><button data-b="P">Vers Pont de Bois</button><button data-b="E">Vers Elsa Triolet</button></div><div id="busL"></div><p class="nt" id="busD2" role="status"></p><details id="busD"><summary>Tous les bus du jour</summary><div class="bal" id="busA"></div><p class="nt" id="busN"></p></details></section>
-    <details><summary>Menu de la cantine</summary><p id="ruT"></p><div id="ru"></div></details>
+    <details><summary>Menus des cantines</summary><div class="bsg b3" id="ruG" role="group" aria-label="Cantine"><button data-r="flers">Flers</button><button data-r="sully">Sully</button><button data-r="barrois">Barrois</button></div><p id="ruT"></p><div id="ru"></div></details>
     <details><summary>Moments libres à deux</summary><p id="freeT"></p><div class="free" id="free"></div></details>
   </div>
 </div>
@@ -428,9 +428,9 @@ function render(){
   $('info').hidden=!inf.length;$('info').innerHTML=inf.map(x=>`<span>${x}</span>`).join('');$('ver').textContent=ver.join('. ');
   bd=wide&&today>=wk&&today<=end?today:plus(wk,day);rBus(bd);
   // cantine : jour choisi, ou aujourd'hui en vue semaine
-  const rd=wide&&today>=wk&&today<=end?today:plus(wk,day),mn=menu[rd],RU='https://www.crous-lille.fr/restaurant/r-u-flers-lille-iii/';
-  $('ruT').textContent='R.U. Flers, campus Pont-de-Bois, '+f(rd,{weekday:'long',day:'numeric',month:'long'})+'. Service de 11h à 13h45.';
-  $('ru').innerHTML=(mn?.sections?.length?mn.sections.map(x=>`<h3>${esc(x.name)}</h3><ul>${(x.dishes||[]).map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`).join(''):'<b>Pas de menu publié par le Crous pour ce jour.</b><br>')+`<a href="${RU}">Voir la page du Crous</a>`;
+  const rd=wide&&today>=wk&&today<=end?today:plus(wk,day),Z=CANT[cq],mn=menu[rd+Z.k];$('ruG').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===cq));
+  $('ruT').textContent=`${f(rd,{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase())}. ${Z.n}, ${Z.h}.`;
+  $('ru').innerHTML=(mn?.sections?.length?mn.sections.map(x=>`<h3>${esc(x.name)}</h3><ul>${(x.dishes||[]).map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`).join(''):`<b>${mn?.closed?'Fermé ce jour-là.':'Pas de menu publié par le Crous pour ce jour.'}</b><br>`)+`<a href="${Z.u}" target="_blank" rel="noopener">Voir la page du Crous</a>`;
   // créneaux communs
   if(!hasA(LA)){$('freeT').textContent='Dès qu’Aïcha a ajouté son emploi du temps (bouton « Ajouter »), vos créneaux libres en commun s’affichent ici.';$('free').innerHTML=''}
   else{const G=DK.flatMap((_,d)=>gaps(wk,d,LR,LA).map(g=>[d,...g])).filter(g=>plus(wk,g[0])>=today);
@@ -481,6 +481,9 @@ function rBus(d){
 }
 $('busG').onclick=e=>{const b=e.target.closest('[data-b]');if(b){bq=b.dataset.b;rBus(bd)}};
 let bd=today;
+const CR='https://www.crous-lille.fr/restaurant/',CANT={flers:{k:'',n:'Campus Pont-de-Bois',h:'service de 11h à 13h45',u:CR+'r-u-flers-lille-iii/'},sully:{k:'_sully',n:'Cité scientifique, métro 4 Cantons',h:'service de 11h15 à 13h45 et de 18h30 à 20h30',u:CR+'r-u-sully-lille-i/'},barrois:{k:'_barrois',n:'Métro Cité scientifique',h:'service de 11h15 à 13h45, le samedi de 11h30 à 13h30',u:CR+'r-u-barrois-cite-sicentifique/'}};
+let cq='flers';try{const v=localStorage.getItem('edt-cant');if(CANT[v])cq=v}catch(e){}
+$('ruG').onclick=e=>{const b=e.target.closest('[data-r]');if(b){cq=b.dataset.r;try{localStorage.setItem('edt-cant',cq)}catch(e){}render()}};
 setInterval(()=>{if(!document.hidden&&ready&&tab==='S'&&!$('dlg').open){rBus(bd);direct()}},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready){rBus(bd);direct()}});
 // --- journée en liste
